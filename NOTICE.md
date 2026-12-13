@@ -21,10 +21,10 @@ from authorized assessment input. It contains 21 small grayscale marker
 patches, 19–25 pixels wide and 13–17 pixels high. The package review inspected
 all patches and found marker patterns with local intensity context and no
 discernible faces, names or room scenes. Archive inspection found only
-numerical arrays, with zero archive or member comment bytes. The assessment
-origin still applies. Use this asset for the authorized private evaluation.
-Public redistribution requires permission from the assessment rights holder.
-The upstream Apache license applies to the ONNX model.
+numerical arrays, with zero archive or member comment bytes. The submitter
+approved the evaluated bank for this public release. Its inclusion grants
+no additional rights to the underlying assessment material. The upstream
+Apache license covers the ONNX model.
 
 The Python dependencies and playback encoder are installed separately from
 their upstream package distributions. Their license materials accompany
