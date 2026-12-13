@@ -1,0 +1,118 @@
+.block-container {
+  max-width: 78rem;
+  padding-top: 2.8rem;
+  padding-bottom: calc(4.5rem + env(safe-area-inset-bottom, 0px));
+}
+[data-testid="stHeader"] {
+  display: none;
+}
+[data-testid="stDecoration"] {
+  display: none;
+}
+.handoff-header {
+  padding-bottom: .5rem;
+}
+.handoff-header h1 {
+  font-size: clamp(1.85rem, 4.8vw, 3.2rem);
+  line-height: 1.14;
+  letter-spacing: -.045em;
+  margin: .4rem 0 .5rem;
+  padding: 0;
+}
+.handoff-header p {
+  color: #aebfc7;
+  margin-bottom: .25rem;
+}
+.asset-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  font-size: .78rem;
+  font-weight: 600;
+  padding: .46rem .75rem;
+  border: 1px solid #264c91;
+  border-radius: .35rem;
+  color: #9ebfff;
+  background: #080f21;
+}
+.asset-chip::before {
+  width: .45rem;
+  height: .45rem;
+  border-radius: 50%;
+  background: currentColor;
+  content: "";
+}
+.asset-chip.attention {
+  background: #2b251a;
+  color: #ffd092;
+  border-color: #594527;
+}
+[data-testid="stMetricValue"] {
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(1.15rem, 2.5vw, 1.75rem);
+  letter-spacing: -.035em;
+}
+[data-testid="stMetricLabel"] {
+  white-space: normal;
+}
+[data-testid="stFileUploaderDropzone"] {
+  border: 1px dashed #506b78;
+  padding: 1.55rem 1.3rem;
+}
+video[data-testid="stVideo"], [data-testid="stVideo"] video {
+  border-radius: .45rem;
+  background: #000;
+  max-height: 38rem;
+  width: 100%;
+}
+.timeline-key {
+  color: #aebfc7;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem 1.15rem;
+  font-size: .8rem;
+}
+.timeline-key span {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+}
+.timeline-key i {
+  width: .6rem;
+  height: .6rem;
+  border-radius: .15rem;
+}
+[data-testid="stVerticalBlockBorderWrapper"] > div {
+  border-color: #33444f;
+}
+[data-testid="stMarkdownContainer"] hr {
+  margin: .45rem 0;
+}
+[data-testid="stBaseButton-primary"]:enabled {
+  color: #fff;
+}
+[data-testid="stTabs"] [role="tab"][aria-selected="true"] {
+  color: #8cb4ff;
+}
+.app-footer {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 20;
+  background: #000;
+  border-top: 1px solid #33444f;
+  color: #aebfc7;
+  font-size: .8rem;
+  line-height: 1.4;
+  padding: .65rem 1rem calc(.65rem + env(safe-area-inset-bottom, 0px));
+  text-align: center;
+}
+.app-footer span {
+  display: inline-block;
+}
+@media (max-width: 640px) {
+  .block-container {
+    padding-top: 2rem;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+}

@@ -1,0 +1,18 @@
+[server]
+address = "127.0.0.1"
+maxUploadSize = 500
+showEmailPrompt = false
+
+[browser]
+gatherUsageStats = false
+
+[theme]
+base = "dark"
+primaryColor = "#0041C2"
+backgroundColor = "#000000"
+secondaryBackgroundColor = "#000000"
+textColor = "#EDF3F5"
+linkColor = "#8CB4FF"
+borderColor = "#313D55"
+showWidgetBorder = true
+font = "sans serif"
