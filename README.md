@@ -6,7 +6,23 @@ A local computer vision application for identifying staff in overhead video usin
 
 ## Quick start
 
-Use Python 3.11. On macOS or Linux, clone this repository and run from its root:
+Install Python 3.11 and Git. Choose the commands for your operating system.
+
+### Windows (PowerShell)
+
+```powershell
+git clone https://github.com/jheeeenn/footfall-cam-candidate-evaluation-test.git
+cd footfall-cam-candidate-evaluation-test
+py -3.11 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements-ui.txt
+.\.venv\Scripts\python.exe -m local_demo.assets
+.\.venv\Scripts\python.exe -m streamlit run app.py
+```
+
+These commands use the virtual environment interpreter directly; no PowerShell activation or execution-policy change is required.
+
+### macOS / Linux
+
 
 ```sh
 git clone https://github.com/jheeeenn/footfall-cam-candidate-evaluation-test.git
@@ -21,7 +37,9 @@ Both validated model assets are bundled. The asset check verifies their SHA-256 
 
 Open [http://127.0.0.1:8501](http://127.0.0.1:8501), select a video, choose **Recommended** and **Automatic (recommended)** orientation, then select **Run analysis**. For files over the 500 MB browser upload limit, use **Local path**. The application displays progress, supports cancellation, and provides annotated playback, a presence timeline, detected intervals, XY tables and downloadable results.
 
-In VS Code, open the repository folder and select `.venv/bin/python` using **Python: Select Interpreter**. The bundled **Staff Presence Analysis** launch configuration uses the Python Debugger extension.
+In VS Code, open the repository folder and use **Python: Select Interpreter** to select `.venv\Scripts\python.exe` on Windows or `.venv/bin/python` on macOS/Linux. The bundled **Staff Presence Analysis** launch configuration uses the Python Debugger extension.
+
+Platform validation: the application was tested end to end on Apple Silicon macOS. Windows and Linux commands are provided for compatibility, but those platforms have not been independently validated.
 
 ## Target marker
 
@@ -181,6 +199,14 @@ These are known-positive frame recall values, not overall accuracy. The original
 
 Use a fresh output directory for each run. Quote paths containing spaces.
 
+**Windows (PowerShell):**
+
+```powershell
+.\.venv\Scripts\python.exe -m footfall.staff "C:\path\to\overhead clip.mp4" --profile interview --out outputs/first-run
+```
+
+**macOS / Linux:**
+
 ```sh
 ./.venv/bin/python -m footfall.staff "/path/to/overhead clip.mp4" \
   --profile interview --out outputs/first-run
@@ -219,6 +245,18 @@ UI runs are stored in `outputs/ui/runs/`.
 | [`tests/`](tests/), [`experiments/`](experiments/) | Regression tests and controlled evaluation utilities |
 
 ## Verify and evaluate
+
+**Windows (PowerShell):**
+
+```powershell
+.\.venv\Scripts\python.exe -m local_demo.assets
+.\.venv\Scripts\python.exe -m pip check
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+.\.venv\Scripts\python.exe -m experiments.robustness_staff --out outputs/controlled-check
+.\.venv\Scripts\python.exe -m experiments.persistence_staff --out outputs/continuity-check
+```
+
+**macOS / Linux:**
 
 ```sh
 shasum -a 256 -c models/SHA256SUMS
