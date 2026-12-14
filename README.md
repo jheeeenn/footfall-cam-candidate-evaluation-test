@@ -2,8 +2,6 @@
 
 A local computer vision application for identifying staff in overhead video using a designated black-and-white name tag. It combines a pretrained person detector, classical image processing and temporal tracking to report **which frames contain staff and where they are located**, including periods of temporary marker concealment.
 
-Developed by Yap Jun Heen (JXuan) for the AI engineering candidate evaluation.
-
 [Quick start](#quick-start) · [Methodology](#technical-methodology) · [Evaluation](#evaluation) · [Assumptions and limitations](#assumptions-and-limitations)
 
 ## Quick start
